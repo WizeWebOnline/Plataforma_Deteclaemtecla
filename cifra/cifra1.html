@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>De Tecla em Tecla</title>
+
+  <!-- Fonte do Google -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Favicon correto -->
+  <link rel="icon" href="../img/favicon.ico" type="image/ico">
+
+  <!-- Cor da barra do navegador mobile -->
+  <meta name="theme-color" content="#1e3a8a" />
+
+  <!-- Estilos -->
+    <style>
+    /* Reset básico */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background-color: #F5F9FF;
+  color:#212325;
+  line-height: 1.6;
+  padding: 20px;
+  padding-top: 110px;
+}
+
+/* Header fixo */
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background-color: #212325; /*fundo do menu*/
+  color: #f8fafc;
+  padding: 15px 20px;
+  z-index: 1000;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+.header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+header h1 {
+  font-size: 1.9rem;
+  flex: 1;
+  min-width: 180px;
+  text-align: center;
+}
+
+/* Botão hambúrguer */
+.menu-toggle {
+  display: none;
+  font-size: 1.9rem;
+  cursor: pointer;
+  color: rgb(255, 255, 255);
+}
+
+/* Menu de navegação */
+nav {
+  flex-grow: 1;
+}
+
+.menu {
+  display: flex;
+  list-style: none;
+  gap: 16px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  transition: max-height 0.3s ease;
+}
+
+.menu li {
+  position: relative;
+}
+
+.menu li a {
+  text-decoration: none;
+  color: #fffefe;
+  font-weight: 500;
+  padding: 6px 12px;
+  border-radius: 4px;
+  transition: background-color 0.2s ease;
+}
+
+.menu li a:hover {
+  background-color: #93a7df49;
+}
+
+/* Submenu estilo */
+.has-submenu .submenu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background-color: #2a5c94;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  border-radius: 0 0 6px 6px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  z-index: 999;
+  min-width: 160px;
+}
+
+.has-submenu .submenu li a {
+  display: block;
+  padding: 10px 14px;
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+  transition: background-color 0.2s ease;
+}
+
+.has-submenu .submenu li a:hover {
+  background-color: #63A4FF;
+}
+
+.has-submenu:hover .submenu {
+  display: block;
+}
+
+/* Principal */
+main {
+  max-width: 960px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.controles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 24px;
+  align-items: center;
+  justify-content: center;
+}
+
+.controles label {
+  font-weight: 600;
+}
+
+.controles select {
+  padding: 6px 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  min-width: 140px;
+}
+
+.conteudo-cifra {
+  background-color: #dfe1e427;
+  border: 1px solid #504f4f;
+  padding: 20px;
+  border-radius: 12px;
+  min-height: 200px;
+  overflow: auto;
+  box-shadow: 0 4px 8px rgba(79, 79, 82, 0.623);
+}
+
+#cifra {
+  white-space: pre-wrap;
+  font-family: 'Fira Code', monospace;
+  font-size: 1rem;
+  color: rgb(0, 0, 0); /*Cor do texto*/
+}
+
+/* Botões fixos do lado esquerdo */
+.botoes-controle-fixo {
+  position: fixed;
+  top: 170px;
+  left: 85px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  z-index: 1100;
+}
+
+.botoes-controle-fixo button {
+  background-color: #2e2e30;
+  color: white;
+  border: none;
+  padding: 10px 14px;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+  width: 130px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.botoes-controle-fixo button:hover {
+  background-color: #636566;
+  transform: translateY(-1px);
+}
+
+footer {
+  margin-top: 40px;
+  text-align: center;
+  color: #666;
+  font-size: 0.9rem;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+  body {
+    padding-top: 140px;
+  }
+
+  .header-top {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3px;
+  }
+
+  .menu-toggle {
+    display: block;
+    align-self: flex-end;
+  }
+
+  .menu {
+    display: none;
+    flex-direction: column;
+    margin-top: 10px;
+    gap: 10px;
+    width: 100%;
+  }
+
+  .menu.active {
+    display: flex;
+  }
+
+  .botoes-controle-fixo {
+    position: static;
+    flex-direction: row;
+    justify-content: center;
+    gap: 5px;
+    margin-bottom: 24px;
+    width: 100%;
+  }
+
+  .botoes-controle-fixo button {
+    width: auto;
+    flex: 1 1 auto;
+    padding: 5px 0;
+  }
+
+  .controles {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .controles {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .botoes-controle-fixo {
+    flex-wrap: wrap;
+  }
+
+  .botoes-controle-fixo button {
+    flex: 1 1 35%;
+    margin: 5px 0;
+  }
+}
+  </style>
+
+
+</head>
+<body>
+
+  <header>
+    <div class="header-top">
+      
+      <h1>De Tecla em Tecla</h1>
+
+      <!-- Botão hambúrguer -->
+      <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+
+      <!-- Menu de navegação -->
+      <nav>
+        <ul class="menu">
+          <li><a href="../index.html">Início</a></li>
+
+          <!---
+          <li class="has-submenu">
+            <a href="#">Jogos</a>
+            <ul class="submenu">
+              <li><a href="jogos/ordemdasnotas/ordem.html">Ordem das notas</a></li>
+            </ul>
+          </li>
+
+          <li class="has-submenu">
+            <a href="#">Utilitários</a>
+            <ul class="submenu">
+              <li><a href="jogos/metronomo/metronomo.html">Metrônomo</a></li>
+            </ul>
+          </li>   
+               -->     
+         </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Botões fixos do lado esquerdo -->
+    <div class="botoes-controle-fixo">
+      <button onclick="transpor(1)">🔼 Subir Tom</button>
+      <button onclick="transpor(-1)">🔽 Descer Tom</button>
+      <button onclick="resetCifra()">🔁 Resetar</button>
+      <button onclick="copiarCifra()">📋 Copiar</button>
+    </div>
+
+    <div class="controles">
+      <label for="estilo">Estilo:</label>
+      <select id="estilo" onchange="atualizarListaMusicas()">
+        <option value="folclorica">Folclórica</option>
+        <option value="gospel">Gospel</option>
+        <option value="popular">Popular</option>
+        <option value="melodia">Melodia</option>
+      </select>
+
+      <label for="musica">Música:</label>
+      <select id="musica" onchange="carregarMusica()"></select>
+    </div>
+
+    <div class="conteudo-cifra">
+      <pre id="cifra">Selecione uma música para carregar a cifra.</pre>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 De Tecla em Tecla - Roger Bastos. Todos os direitos reservados.</p>
+
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

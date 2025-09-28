@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tecla em Tecla</title>
+    <link rel="icon" href="img/favicon.ico" type="image/x-icon">
+
+    <style>
+        /* ===== ESTILOS GERAIS ===== */
+        /* Define variáveis de cores para facilitar a manutenção */
+        :root {
+            --cor-primaria: #212325;
+            --cor-secundaria: #222d912a;
+            --cor-destaque: #7c8186;
+            --cor-texto: rgb(45, 48, 49);
+            --cor-fundo: #f9f9f9;
+            --cor-branca: #fff;
+            --sombra: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transicao: all 0.3s ease;
+            --borda-radius: 8px;
+            --espacamento-sm: 1rem;
+            --espacamento-md: 2rem;
+            --espacamento-lg: 3rem;
+            --espacamento-xl: 4rem;
+        }
+        
+        /* Reset básico para garantir consistência entre navegadores */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--cor-texto);
+            background-color: var(--cor-fundo);
+        }
+        
+        a {
+            text-decoration: none;
+            color: var(--cor-destaque);
+            transition: var(--transicao);
+        }
+        
+        a:hover {
+            color: var(--cor-secundaria);
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 var(--espacamento-sm);
+        }
+        
+        .btn {
+            display: inline-block;
+            background: var(--cor-destaque);
+            color: var(--cor-branca);
+            padding: 10px 20px;
+            border: none;
+            border-radius: var(--borda-radius);
+            cursor: pointer;
+            transition: var(--transicao);
+            font-weight: 500;
+        }
+        
+        .btn:hover {
+            background: var(--cor-secundaria);
+            transform: translateY(-2px);
+        }
+        
+        section {
+            padding: var(--espacamento-xl) 0;
+        }
+        
+        /* ===== CABEÇALHO ===== */
+        header {
+            background-color: var(--cor-primaria);
+            color: var(--cor-branca);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--sombra);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo h1 {
+            font-size: 1.8rem;
+            margin-left: 10px;
+        }
+        
+        .logo-icon {
+            font-size: 2rem;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 1.5rem;
+        }
+        
+        nav ul li a {
+            color: var(--cor-branca);
+            font-weight: 500;
+        }
+        
+        nav ul li a:hover {
+            color: var(--cor-secundaria);
+        }
+        
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        /* ===== BANNER PRINCIPAL ===== */
+        .hero {
+            background: linear-gradient(rgb(73, 74, 75), rgb(0, 0, 0)), url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%232c3e50"/><text x="50%" y="50%" font-family="Arial" font-size="10" fill="%23ffffff" text-anchor="middle" dominant-baseline="middle">   </text></svg>');
+            background-size: cover;
+            background-position: center;
+            color: var(--cor-branca);
+            padding: 5rem 1rem;
+        }
+        
+        .hero-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 3rem;
+        }
+        
+        .hero-content {
+            flex: 1;
+            text-align: left;
+        }
+        
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+        
+        .hero-image {
+            flex: 1;
+            display: flex;
+            justify-content: flex-end;
+        }
+        
+        .hero-image img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease;
+        }
+        
+        .hero-image img:hover {
+            transform: scale(1.02);
+        }
+        
+        /* ===== SEÇÃO DE CURSOS ===== */
+        .cursos {
+            padding: var(--espacamento-xl) 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: var(--espacamento-lg);
+            color: var(--cor-primaria);
+            position: relative;
+            font-size: 2.2rem;
+        }
+        
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 3px;
+            background: var(--cor-secundaria);
+            margin: 10px auto;
+        }
+        
+        .cursos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: var(--espacamento-md);
+        }
+        
+        .curso-card {
+            background: var(--cor-branca);
+            border-radius: var(--borda-radius);
+            overflow: hidden;
+            box-shadow: var(--sombra);
+            transition: var(--transicao);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .curso-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .curso-img {
+            height: 200px;
+            background-color: var(--cor-primaria);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--cor-branca);
+            font-size: 3rem;
+        }
+        
+        .curso-info {
+            padding: var(--espacamento-md);
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .curso-info h3 {
+            margin-bottom: 0.5rem;
+            color: var(--cor-primaria);
+            font-size: 1.3rem;
+        }
+        
+        .curso-info p {
+            margin-bottom: 1rem;
+            color: #666;
+            flex-grow: 1;
+        }
+        
+        .progresso {
+            height: 5px;
+            background: #eee;
+            border-radius: 5px;
+            margin-bottom: 1rem;
+        }
+        
+        .progresso-interno {
+            height: 100%;
+            background: var(--cor-destaque);
+            border-radius: 5px;
+            width: 0%; /* Será controlado via JavaScript */
+        }
+        
+        /* ===== SEÇÃO SOBRE ===== */
+        .sobre {
+            padding: var(--espacamento-xl) 0;
+        }
+        
+        .sobre-container {
+            background: var(--cor-branca);
+            border-radius: var(--borda-radius);
+            box-shadow: var(--sombra);
+            padding: var(--espacamento-md);
+            max-width: 800px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: var(--espacamento-md);
+        }
+        
+        .sobre-content {
+            flex: 2;
+            min-width: 220px;
+        }
+        
+        .sobre-content h3 {
+            color: var(--cor-primaria);
+            margin-bottom: 0.5rem;
+            font-size: 1.5rem;
+        }
+        
+        .sobre-content p {
+            font-size: 1.1rem;
+            color: #555;
+            margin-bottom: 1.2rem;
+        }
+        
+        .sobre-lista {
+            color: var(--cor-destaque);
+            margin-bottom: 0;
+            list-style: none;
+            padding: 0;
+        }
+        
+        .sobre-lista li {
+            margin-bottom: 0.3rem;
+        }
+        
+        .sobre-image {
+            flex: 1;
+            min-width: 140px;
+            display: flex;
+            justify-content: flex-end;
+        }
+        
+        .sobre-image img {
+            width: 160px;
+            height: 160px;
+            object-fit: cover;
+            border-radius: 16px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.10);
+        }
+        
+        /* ===== PLAYER DE VÍDEO ===== */
+        .player-aula {
+            background: var(--cor-primaria);
+            padding: var(--espacamento-md) 0;
+            color: var(--cor-branca);
+        }
+        
+        .video-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #000;
+            border-radius: var(--borda-radius);
+            overflow: hidden;
+            box-shadow: var(--sombra);
+        }
+        
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%; /* Proporção 16:9 */
+            height: 0;
+        }
+        
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+        
+        .aula-info {
+            padding: var(--espacamento-md);
+        }
+        
+        .aula-info h3 {
+            margin-bottom: 0.5rem;
+            font-size: 1.3rem;
+        }
+        
+        .aula-info p {
+            color: #ccc;
+            margin-bottom: var(--espacamento-sm);
+        }
+        
+        .navegacao-aulas {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 1rem;
+        }
+        
+        /* ===== LISTA DE AULAS ===== */
+        .lista-aulas {
+            padding: var(--espacamento-lg) 0;
+        }
+        
+        .modulo {
+            margin-bottom: var(--espacamento-md);
+            background: var(--cor-branca);
+            border-radius: var(--borda-radius);
+            overflow: hidden;
+            box-shadow: var(--sombra);
+        }
+        
+        .modulo-header {
+            background: var(--cor-primaria);
+            color: var(--cor-branca);
+            padding: var(--espacamento-sm) var(--espacamento-md);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .modulo-header h3 {
+            font-size: 1.2rem;
+        }
+        
+        .modulo-conteudo {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+        
+        .modulo.aberto .modulo-conteudo {
+            max-height: 2000px;
+        }
+        
+        .aula-item {
+            padding: var(--espacamento-sm) var(--espacamento-md);
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            transition: var(--transicao);
+        }
+        
+        .aula-item:hover {
+            background: #f5f5f5;
+        }
+        
+        .aula-item.ativa {
+            background: #e3f2fd;
+            border-left: 4px solid var(--cor-destaque);
+        }
+        
+        .aula-numero {
+            background: var(--cor-destaque);
+            color: var(--cor-branca);
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1rem;
+            flex-shrink: 0;
+            font-weight: bold;
+        }
+        
+        .aula-concluida .aula-numero {
+            background: #163aaf;
+        }
+        
+        .aula-titulo {
+            flex-grow: 1;
+        }
+        
+        .aula-duracao {
+            margin-left: auto;
+            color: #888;
+            font-size: 0.9rem;
+        }
+        
+        /* ===== RODAPÉ ===== */
+        footer {
+            background: var(--cor-primaria);
+            color: var(--cor-branca);
+            padding: var(--espacamento-lg) 0 var(--espacamento-sm);
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--espacamento-md);
+            margin-bottom: var(--espacamento-md);
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            position: relative;
+            font-size: 1.2rem;
+        }
+        
+        .footer-section h3::after {
+            content: '';
+            display: block;
+            width: 30px;
+            height: 2px;
+            background: var(--cor-secundaria);
+            margin-top: 5px;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .footer-links a {
+            color: #ccc;
+        }
+        
+        .footer-links a:hover {
+            color: var(--cor-branca);
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .social-links a {
+            color: var(--cor-branca);
+            font-size: 1.5rem;
+            transition: var(--transicao);
+        }
+        
+        .social-links a:hover {
+            color: var(--cor-secundaria);
+            transform: translateY(-2px);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 1rem;
+            border-top: 1px solid #444;
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        
+        /* ===== RESPONSIVIDADE ===== */
+        @media (max-width: 768px) {
+            :root {
+                --espacamento-sm: 0.8rem;
+                --espacamento-md: 1.5rem;
+                --espacamento-lg: 2rem;
+                --espacamento-xl: 3rem;
+            }
+            
+            .menu-toggle {
+                display: block;
+            }
+            
+            nav {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 80%;
+                height: calc(100vh - 70px);
+                background: var(--cor-primaria);
+                transition: 0.5s;
+                padding: var(--espacamento-md);
+            }
+            
+            nav.ativo {
+                left: 0;
+            }
+            
+            nav ul {
+                flex-direction: column;
+            }
+            
+            nav ul li {
+                margin: 1rem 0;
+            }
+            
+            .hero-container {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .hero-content {
+                text-align: center;
+            }
+            
+            .hero h2 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .hero-image {
+                justify-content: center;
+                order: -1;
+            }
+            
+            .sobre-container {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .sobre-image {
+                justify-content: center;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .navegacao-aulas {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .navegacao-aulas .btn {
+                width: 100%;
+                text-align: center;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .cursos-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .hero h2 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- CABEÇALHO DO SITE -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <span class="logo-icon">🎹</span>
+                <h1>De Tecla em Tecla</h1>
+            </div>
+            
+            <div class="menu-toggle">☰</div>
+            
+            <nav>
+                <ul>
+                    <li><a href="#inicio">Início</a></li>
+                    <li><a href="#cursos">Conheça os Cursos</a></li>
+                    <li><a href="#aulas">Aulas</a></li>
+                    <li><a href="cifra/cifra.html">Cifras</a></li>
+                    <li><a href="#sobre">Sobre</a></li>
+                    <li><a href="contato.html">Contato</a></li>
+                    <li><a href="minha_conta.html" class="btn">Minha Conta</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- BANNER PRINCIPAL -->
+    <section class="hero" id="inicio">
+        <div class="container hero-container">
+            <div class="hero-content">
+                <h2>Aprenda a tocar teclado de forma simples e progressiva</h2>
+                <p>Descubra o método passo a passo que já ajudou milhares de alunos a realizarem o sonho de tocar teclado, mesmo sem nenhuma experiência anterior.</p>
+                <a href="#cursos" class="btn">Começar Agora</a>
+            </div>
+            <div class="hero-image">
+                <img src="img/prof.jpeg" alt="Professor de teclado">
+            </div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO DE CURSOS DISPONÍVEIS -->
+    <section class="cursos" id="cursos">
+        <div class="container">
+            <h2 class="section-title">O que você irá aprender!</h2>
+            
+            <div class="cursos-grid">
+                <!-- Curso 1 -->
+                <div class="curso-card">
+                    <div class="curso-img">🎵</div>
+                    <div class="curso-info">
+                        <h3>Teclado do Zero</h3>
+                        <p>Curso completo do absoluto zero, ensinando desde a postura correta até tocar suas primeiras músicas no teclado.</p>
+                        <div class="progresso">
+                            <div class="progresso-interno" data-progresso="35"></div>
+                        </div>
+                        <a href="#aulas" class="btn">Continuar</a>
+                    </div>
+                </div>
+                
+                <!-- Curso 2 -->
+                <div class="curso-card">
+                    <div class="curso-img">🎶</div>
+                    <div class="curso-info">
+                        <h3>Harmonia Básica</h3>
+                        <p>Um dos conteúdos mais completos para quem está iniciando no teclado ou para quem quer fortalecer as bases musicais.</p>
+                        <div class="progresso">
+                            <div class="progresso-interno" data-progresso="10"></div>
+                        </div>
+                        <a href="#aulas" class="btn">Continuar</a>
+                    </div>
+                </div>
+                
+                <!-- Curso 3 -->
+                <div class="curso-card">
+                    <div class="curso-img">🎼</div>
+                    <div class="curso-info">
+                        <h3>Partitura do zero</h3>
+                        <p>Domine os fundamentos da leitura de partituras e cifras de forma simples e aplicada ao teclado.</p>
+                        <div class="progresso">
+                            <div class="progresso-interno" data-progresso="0"></div>
+                        </div>
+                        <a href="#aulas" class="btn">Começar</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SOBRE O PROFESSOR -->
+    <section class="sobre" id="sobre">
+        <div class="container">
+            <h2 class="section-title">Sobre o Professor</h2>
+            <div class="sobre-container">
+                    <div class="sobre-content">
+                        <h3 style="color: var(--cor-primaria); font-size:2rem; margin-bottom: 0.7rem; font-weight:700; letter-spacing:0.5px;">Roger Bastos</h3>
+                        <p style="font-size: 1.18rem; color: #444; margin-bottom: 1.5rem; line-height:1.7;">Apaixonado por música e educação, Roger Bastos tem mais de 15 anos de experiência ensinando teclado. Seu método exclusivo foca no aprendizado prático, motivação e acompanhamento personalizado para cada aluno.</p>
+                        <ul style="color: var(--cor-destaque); margin-bottom: 0; list-style: none; padding: 0; font-size:1.08rem;">
+                            <li style="margin-bottom:0.5rem;">✔️ Especialista em iniciantes</li>
+                            <li style="margin-bottom:0.5rem;">✔️ Atendimento próximo</li>
+                            <li>✔️ Metodologia motivadora</li>
+                        </ul>
+                    </div>
+                    <div class="sobre-image" style="flex:1; min-width:180px; display:flex; justify-content:flex-end;">
+                        <div style="background:#fff; border-radius:22px; box-shadow:0 8px 32px rgba(0,0,0,0.10); padding:10px; border:1.5px solid #e0e3e8; display:inline-block;">
+                            <img src="img/prof.jpeg" alt="Foto do Professor Roger Bastos" style="width: 180px; height: 180px; object-fit: cover; border-radius: 18px; box-shadow: 0 4px 16px rgba(0,0,0,0.10);">
+                        </div>
+                    </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PLAYER DE VÍDEO DA AULA -->
+    <section class="player-aula" id="player">
+        <div class="container">
+            <h2 class="section-title">Aula em Andamento</h2>
+            
+            <div class="video-container">
+                <div class="video-wrapper">
+                    <!-- O vídeo será carregado dinamicamente via JavaScript -->
+                    <iframe id="video-aula" width="100%" height="100%" src="about:blank" frameborder="0" allowfullscreen></iframe>
+                </div>
+                
+                <div class="aula-info">
+                    <h3 id="titulo-aula">Carregando aula...</h3>
+                    <p id="descricao-aula">Selecione uma aula para começar</p>
+                    
+                    <div class="navegacao-aulas">
+                        <button id="anterior-btn" class="btn">Aula Anterior</button>
+                        <button id="proxima-btn" class="btn">Próxima Aula</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LISTA DE AULAS DISPONÍVEIS -->
+    <section class="lista-aulas" id="aulas">
+        <div class="container">
+            <h2 class="section-title">Conteúdo dos Cursos</h2>
+            
+            <!-- Módulo 1 -->
+            <div class="modulo aberto">
+                <div class="modulo-header">
+                    <h3>Teclado do zero</h3>
+                    <span class="modulo-toggle">−</span>
+                </div>
+                
+                <div class="modulo-conteudo">
+                    <!-- Aula 1.1 -->
+                    <div class="aula-item ativa" data-video="https://www.youtube.com/embed/QEuVMkRTF18" data-titulo="Conhecendo o Teclado" data-descricao="Aula 1 - Nesta aula você vai aprender as partes do teclado, os tipos de teclado e como ligar o instrumento.">
+                        <div class="aula-numero">1</div>
+                        <div class="aula-titulo">Conhecendo o Teclado</div>
+                        <div class="aula-duracao">10:25</div>
+                    </div>
+                    
+                    <!-- Aula 1.2 -->
+                    <div class="aula-item" data-video="https://www.youtube.com/embed/VIDEO_ID_2" data-titulo="Postura Correta" data-descricao="Aula 2 - Aprenda a posição correta para tocar teclado sans lesões e com máximo conforto.">
+                        <div class="aula-numero">2</div>
+                        <div class="aula-titulo">Postura Correta</div>
+                        <div class="aula-duracao">08:15</div>
+                    </div>
+                    
+                    <!-- Aula 1.3 -->
+                    <div class="aula-item aula-concluida" data-video="https://www.youtube.com/embed/VIDEO_ID_3" data-titulo="Conhecendo as Notas Musicais" data-descricao="Aula 3 - Introdução às notas musicais e sua localização no teclado.">
+                        <div class="aula-numero">3</div>
+                        <div class="aula-titulo">Conhecendo as Notas Musicais</div>
+                        <div class="aula-duracao">15:30</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Módulo 2 -->
+            <div class="modulo">
+                <div class="modulo-header">
+                    <h3>Harmonia Básica</h3>
+                    <span class="modulo-toggle">+</span>
+                </div>
+                
+                <div class="modulo-conteudo">
+                    <!-- As aulas do módulo 2 seriam listadas aqui -->
+                    <div class="aula-item" data-video="https://www.youtube.com/embed/VIDEO_ID_4" data-titulo="Introdução aos Acordes" data-descricao="Aula 1 - O que são acordes e como formá-los no teclado.">
+                        <div class="aula-numero">1</div>
+                        <div class="aula-titulo">Introdução aos Acordes</div>
+                        <div class="aula-duracao">12:45</div>
+                    </div>
+                    
+                    <div class="aula-item" data-video="https://www.youtube.com/embed/VIDEO_ID_5" data-titulo="Acordes Maiores e Menores" data-descricao="Aula 2 - Diferenças entre acordes maiores e menores e como tocá-los.">
+                        <div class="aula-numero">2</div>
+                        <div class="aula-titulo">Acordes Maiores e Menores</div>
+                        <div class="aula-duracao">14:20</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Módulo 3 -->
+            <div class="modulo">
+                <div class="modulo-header">
+                    <h3>Partitura do Zero</h3>
+                    <span class="modulo-toggle">+</span>
+                </div>
+                
+                <div class="modulo-conteudo">
+                    <!-- As aulas do módulo 3 seriam listadas aqui -->
+                    <div class="aula-item" data-video="https://www.youtube.com/embed/VIDEO_ID_4" data-titulo="Símbolos Musicais" data-descricao="Aula 1 - Introdução aos símbolos musicais e sua leitura.">
+                        <div class="aula-numero">1</div>
+                        <div class="aula-titulo">Símbolos Musicais</div>
+                        <div class="aula-duracao">12:45</div>
+                    </div>
+                    
+                    <div class="aula-item" data-video="https://www.youtube.com/embed/VIDEO_ID_5" data-titulo="Notas na Partitura" data-descricao="Aula 2 - Como identificar e ler notas na partitura.">
+                        <div class="aula-numero">2</div>
+                        <div class="aula-titulo">Notas na Partitura</div>
+                        <div class="aula-duracao">14:20</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- RODAPÉ -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Sobre Nós</h3>
+                    <p>De Tecla em Tecla é uma plataforma de ensino de teclado online, com metodologia exclusiva e professor experiente.</p>
+                    <p>A escola online de teclado que transforma iniciantes em músicos.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Links Rápidos</h3>
+                    <ul class="footer-links">
+                        <li><a href="#inicio">Início</a></li>
+                        <li><a href="#cursos">Cursos</a></li>
+                        <li><a href="#aulas">Aulas</a></li>
+                        <li><a href="#sobre">Sobre</a></li>
+                        <li><a href="#contato">Contato</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Redes Sociais</h3>
+                    <p>Siga-nos para ficar por dentro das novidades</p>
+                    <div class="social-links">
+                        <a href="https://instagram.com" target="_blank" title="Instagram" aria-label="Instagram">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="1.5em" height="1.5em" viewBox="0 0 24 24" fill="currentColor" style="vertical-align:middle;">
+                                <path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2zm0 1.5A4.25 4.25 0 0 0 3.5 7.75v8.5A4.25 4.25 0 0 0 7.75 20.5h8.5A4.25 4.25 0 0 0 20.5 16.25v-8.5A4.25 4.25 0 0 0 16.25 3.5h-8.5zm4.25 3.25a5.25 5.25 0 1 1 0 10.5a5.25 5.25 0 0 1 0-10.5zm0 1.5a3.75 3.75 0 1 0 0 7.5a3.75 3.75 0 0 0 0-7.5zm5.5.75a1 1 0 1 1-2 0a1 1 0 0 1 2 0z"/>
+                            </svg>
+                        </a>
+                        <a href="https://youtube.com" target="_blank" title="YouTube" aria-label="YouTube">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="1.5em" height="1.5em" viewBox="0 0 24 24" fill="currentColor" style="vertical-align:middle;">
+                                <path d="M21.8 8.001a2.753 2.753 0 0 0-1.936-1.946C18.003 5.5 12 5.5 12 5.5s-6.003 0-7.864.555A2.753 2.753 0 0 0 2.2 8.001C1.645 9.863 1.645 12 1.645 12s0 2.137.555 3.999a2.753 2.753 0 0 0 1.936 1.946C5.997 18.5 12 18.5 12 18.5s6.003 0 7.864-.555a2.753 2.753 0 0 0 1.936-1.946C22.355 14.137 22.355 12 22.355 12s0-2.137-.555-3.999zM9.75 15.02V8.98l6.5 3.02-6.5 3.02z"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 De Tecla em Tecla - Todos os direitos reservados</p>
+                <p>Desenvolvido por - Roger Bastos</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+       // ===== DOCUMENTAÇÃO DO CÓDIGO JAVASCRIPT =====
+// Este script controla toda a interatividade do site:
+// 1. Menu mobile
+// 2. Sistema de módulos expansíveis
+// 3. Player de vídeo
+// 4. Navegação entre aulas
+// 5. Barra de progresso
+
+// Aguarda o carregamento completo do DOM
+document.addEventListener('DOMContentLoaded', function() {
+    // ===== CONFIGURAÇÃO DO MENU MOBILE =====
+    const menuToggle = document.querySelector('.menu-toggle');
+    const nav = document.querySelector('nav');
+    
+    // Adiciona evento de clique para abrir/fechar o menu mobile
+    if (menuToggle && nav) {
+        menuToggle.addEventListener('click', function() {
+            nav.classList.toggle('ativo');
+            // Altera o texto do toggle para indicar o estado
+            menuToggle.textContent = nav.classList.contains('ativo') ? '✕' : '☰';
+        });
+    }
+    
+    // Fecha o menu mobile ao clicar em um link
+    const navLinks = document.querySelectorAll('nav a');
+    navLinks.forEach(link => {
+        link.addEventListener('click', function() {
+            if (nav.classList.contains('ativo')) {
+                nav.classList.remove('ativo');
+                menuToggle.textContent = '☰';
+            }
+        });
+    });
+    
+    // ===== SISTEMA DE MÓDULOS EXPANSÍVEIS =====
+    const modulos = document.querySelectorAll('.modulo');
+    
+    // Adiciona evento de clique para cada cabeçalho de módulo
+    modulos.forEach(modulo => {
+        const header = modulo.querySelector('.modulo-header');
+        const toggle = modulo.querySelector('.modulo-toggle');
+        
+        header.addEventListener('click', function() {
+            // Alterna a classe 'aberto' no módulo
+            modulo.classList.toggle('aberto');
+            
+            // Altera o símbolo do toggle
+            if (modulo.classList.contains('aberto')) {
+                toggle.textContent = '−';
+            } else {
+                toggle.textContent = '+';
+            }
+        });
+    });
+    
+    // ===== SISTEMA DE PLAYER DE VÍDEO =====
+    const videoFrame = document.getElementById('video-aula');
+    const tituloAula = document.getElementById('titulo-aula');
+    const descricaoAula = document.getElementById('descricao-aula');
+    const itensAula = document.querySelectorAll('.aula-item');
+    const btnAnterior = document.getElementById('anterior-btn');
+    const btnProxima = document.getElementById('proxima-btn');
+    
+    let aulaAtualIndex = 0;
+    let carregamentoInicial = true;
+    
+    // Função para carregar uma aula específica no player
+    function carregarAula(index, scrollParaPlayer = false) {
+        // Verifica se o índice está dentro dos limites
+        if (index >= 0 && index < itensAula.length) {
+            const aula = itensAula[index];
+            
+            // Atualiza o vídeo, título e descrição
+            videoFrame.src = aula.getAttribute('data-video');
+            tituloAula.textContent = aula.getAttribute('data-titulo');
+            descricaoAula.textContent = aula.getAttribute('data-descricao');
+            
+            // Remove a classe 'ativa' de todas as aulas
+            itensAula.forEach(item => {
+                item.classList.remove('ativa');
+            });
+            
+            // Adiciona a classe 'ativa' à aula atual
+            aula.classList.add('ativa');
+            
+            // Atualiza o índice da aula atual
+            aulaAtualIndex = index;
+            
+            // Só faz scroll se for solicitado E não for o carregamento inicial
+            if (scrollParaPlayer && !carregamentoInicial) {
+                document.getElementById('player').scrollIntoView({ behavior: 'smooth' });
+            }
+            
+            // Marca que o carregamento inicial já aconteceu
+            carregamentoInicial = false;
+        }
+    }
+    
+    // Adiciona evento de clique para cada item de aula
+    itensAula.forEach((aula, index) => {
+        aula.addEventListener('click', function() {
+            carregarAula(index, true); // Com scroll habilitado
+        });
+    });
+    
+    // Configura os botões de navegação
+    if (btnAnterior && btnProxima) {
+        btnAnterior.addEventListener('click', function() {
+            if (aulaAtualIndex > 0) {
+                carregarAula(aulaAtualIndex - 1, true); // Com scroll
+            }
+        });
+        
+        btnProxima.addEventListener('click', function() {
+            if (aulaAtualIndex < itensAula.length - 1) {
+                carregarAula(aulaAtualIndex + 1, true); // Com scroll
+            }
+        });
+    }
+    
+    // ===== BARRA DE PROGRESSO =====
+    const barrasProgresso = document.querySelectorAll('.progresso-interno');
+    
+    // Animação das barras de progresso
+    barrasProgresso.forEach(barra => {
+        const progresso = barra.getAttribute('data-progresso');
+        // Define a largura da barra após um pequeno delay para animação
+        setTimeout(() => {
+            barra.style.width = progresso + '%';
+        }, 300);
+    });
+    
+    // ===== CARREGA A PRIMEIRA AULA POR PADRAO =====
+    if (itensAula.length > 0) {
+        carregarAula(0, false); // Sem scroll no carregamento inicial
+    }
+    
+    // ===== SCROLL SUAVE PARA LINKS INTERNOS =====
+    const linksInternos = document.querySelectorAll('a[href^="#"]');
+    
+    linksInternos.forEach(link => {
+        link.addEventListener('click', function(e) {
+            const href = this.getAttribute('href');
+            
+            // Ignora links que são apenas "#"
+            if (href === '#') return;
+            
+            // Verifica se é um link interno (começa com #)
+            if (href.startsWith('#')) {
+                e.preventDefault();
+                
+                const targetId = href.substring(1);
+                const targetElement = document.getElementById(targetId);
+                
+                if (targetElement) {
+                    // Calcula a posição considerando o header fixo
+                    const headerHeight = document.querySelector('header').offsetHeight;
+                    const targetPosition = targetElement.offsetTop - headerHeight - 20;
+                    
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            }
+        });
+    });
+    
+    // ===== ATUALIZAÇÃO DO HEADER AO SCROLL =====
+    let ultimoScroll = 0;
+    const header = document.querySelector('header');
+    
+    window.addEventListener('scroll', function() {
+        const scrollAtual = window.pageYOffset;
+        
+        // Adiciona sombra ao header quando scrollar para baixo
+        if (scrollAtual > 50) {
+            header.style.boxShadow = '0 4px 6px rgba(0, 0, 0, 0.1)';
+        } else {
+            header.style.boxShadow = 'none';
+        }
+        
+        ultimoScroll = scrollAtual;
+    });
+});
+    </script>
+</body>
+</html>
